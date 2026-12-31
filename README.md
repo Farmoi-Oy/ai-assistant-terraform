@@ -29,7 +29,7 @@ Each service has its own IAM role with only what it uses. No access keys exist a
 ```sh
 git clone https://github.com/Farmoi-Oy/ai-assistant-terraform
 cd ai-assistant-terraform
-git checkout v0.5.1          # the tag matches the image version it deploys
+git checkout <commit>        # the commit named in the Marketplace listing's usage instructions
 cp example.tfvars my.tfvars  # fill in the lines marked REQUIRED
 scripts/deploy.sh my.tfvars
 ```
@@ -68,7 +68,7 @@ The license is not a variable: the agent reads your subscription's tier (Standar
 
 ## Upgrade
 
-Check out the tag of the new release (or set `image_tag`) and run `scripts/deploy.sh my.tfvars` again. The database migration runs as a task before the services restart. For a production stack take an Aurora snapshot first. Keep the images' tag and this repository's tag in step: a release's Terraform and images are made for each other.
+Check out the commit the listing names for the new release (it sets `image_tag`) and run `scripts/deploy.sh my.tfvars` again. The database migration runs as a task before the services restart. For a production stack take an Aurora snapshot first. Keep the stack and the images in step: use the commit the listing names for that release.
 
 ## Remove
 
@@ -81,6 +81,10 @@ It refuses a stack with `destroyable = false`, which protects the database and k
 ## What is not tested yet
 
 The code passes `terraform fmt` and `terraform validate`. A complete deployment of this stack from the Marketplace images is not yet recorded as passing, so expect to find rough edges and please report them. Specifically unverified: `terraform apply` against a real account (quotas, names, IAM), pulling the Marketplace images from regions other than `us-east-1`, that Aurora grants `BYPASSRLS` to the migration role, the License Manager check against a live subscription, and the first `destroy.sh` run leaving nothing behind.
+
+## License
+
+The Terraform code in this repository is under the [Apache License 2.0](LICENSE), Copyright 2026 Farmoi Oy. The assistant itself, the container images, is licensed under the AWS Marketplace end user license agreement of the listing.
 
 ## Layout
 

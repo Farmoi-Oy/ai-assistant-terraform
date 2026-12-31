@@ -10,9 +10,13 @@ region = "eu-central-1" # must offer the Bedrock models below
 
 # --- Models (REQUIRED) ---
 # Both must be enabled for your account in the Bedrock console, in this region.
-bedrock_model        = ""   # REQUIRED: a chat model or inference profile id, such as an eu.anthropic.* profile
+# REQUIRED: a chat model or inference profile id that your account may use in this region. List them:
+#   aws bedrock list-inference-profiles --region <region> --query 'inferenceProfileSummaries[].inferenceProfileId'
+# A listed model can still be refused ("not available for this account"): try it in the Bedrock
+# console playground first. Examples: eu.anthropic.claude-sonnet-4-6, eu.anthropic.claude-haiku-4-5-20251001-v1:0
+bedrock_model        = ""
 bedrock_prompt_cache = true # false for a model that rejects cache markers (Nova does)
-embedding_model      = "cohere.embed-multilingual-v3"
+# embedding_model   = "cohere.embed-multilingual-v3" # finds more across languages; the default is amazon.titan-embed-text-v2:0
 # rerank_model       = "cohere.rerank-v3-5:0"
 
 # --- Who the users are (REQUIRED) ---
